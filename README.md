@@ -7,6 +7,8 @@ A lightweight setup script to install and configure a minimal XFCE desktop envir
 - **Minimal Footprint:** Installs only essential XFCE packages without unnecessary bloatware.
 - **Fast Setup:** Automates desktop environment, display manager, and core utility installation.
 - **Customizable:** Easy to modify before running to include your preferred packages.
+- **Caveat:** Installs Flatpak. Also installs Flatpak versions of WPS-Office and Gnome-Boxes. WPS-Office is chosen for its arguably best compatibility with documents created in MS Office.
+- **CAUTION:** This script is purely non-interactive. Kindly review beforehand.
 
 ## Prerequisites
 
