@@ -59,11 +59,13 @@ sudo apt install -y --no-install-recommends \
     network-manager-applet \
     pipewire-audio \
     pavucontrol \
-    lxpolkit \
+    mate-polkit \
     xdg-user-dirs \
     xdg-utils \
     fonts-noto-core \
-    fonts-noto-color-emoji
+    fonts-noto-color-emoji \
+    menulibre \
+    mugshot
 
 echo "=== 4. Installing Your Personal APT Apps ==="
 sudo apt install -y \
@@ -128,13 +130,9 @@ if ! grep -q "osd-bar=no" ~/.config/mpv/mpv.conf 2>/dev/null; then
 osd-bar=no
 border=no
 EOF
-fi
+fi
 
-echo "=== 8. Setting up Flatpak & Your Flatpak Apps ==="
-sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-sudo flatpak install -y flathub com.wps.Office org.gnome.Boxes
-
-echo "=== 9. Configuring NetworkManager (Debian & Ubuntu Compatible) ==="
+echo "=== 8. Configuring NetworkManager (Debian & Ubuntu Compatible) ==="
 if [ "$DISTRO" = "debian" ] && [ -f /etc/network/interfaces ]; then
     sudo cp /etc/network/interfaces /etc/network/interfaces.bak
     sudo bash -c 'cat > /etc/network/interfaces << EOF
@@ -170,38 +168,17 @@ EOF'
 
 sudo systemctl enable NetworkManager
 
-echo "=== 10. Configuring LightDM, NumLock & Dark Theme ==="
+echo "=== 9. Configuring LightDM, NumLock ==="
 sudo mkdir -p /etc/lightdm/lightdm.conf.d
 sudo bash -c 'cat > /etc/lightdm/lightdm.conf.d/50-numlock.conf << EOF
 [Seat:*]
 greeter-setup-script=/usr/bin/numlockx on
-EOF'
-
-sudo bash -c 'cat > /etc/lightdm/lightdm-gtk-greeter.conf << EOF
-[greeter]
-theme-name = Arc-Dark
-icon-theme-name = Papirus-Dark
-font-name = Noto Sans 10
-EOF'
-
-mkdir -p ~/.config/xfce4/xfconf/xfce-perchannel-xml
-cat > ~/.config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml << 'EOF'
-<?xml version="1.0" encoding="UTF-8"?>
-<channel name="xsettings" version="1.0">
-  <property name="Net" type="empty">
-    <property name="ThemeName" type="string" value="Arc-Dark"/>
-    <property name="IconThemeName" type="string" value="Papirus-Dark"/>
-  </property>
-  <property name="Gtk" type="empty">
-    <property name="FontName" type="string" value="Noto Sans 10"/>
-  </property>
-</channel>
-EOF
-
+EOF'
+
 xdg-user-dirs-update
 sudo systemctl enable lightdm
 
-echo "=== 11. Cleaning Up ==="
+echo "=== 10. Cleaning Up ==="
 sudo apt autoremove -y && sudo apt autoclean && sudo apt clean
 
 echo "=== All Done! Run 'sudo reboot' to enter your configured Minimal Xfce desktop. ==="
