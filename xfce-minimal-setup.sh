@@ -56,7 +56,7 @@ sudo apt install -y --no-install-recommends \
     lightdm \
     lightdm-gtk-greeter \
     lightdm-gtk-greeter-settings \
-    network-manager-gnome \
+    network-manager-applet \
     pipewire-audio \
     pavucontrol \
     lxpolkit \
