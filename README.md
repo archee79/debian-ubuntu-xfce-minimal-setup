@@ -36,7 +36,8 @@ A lightweight setup script to install and configure a minimal XFCE desktop envir
 
 4. **Run the script:**
    ```bash
-   ./xfce-minimal-setup.sh
+     sed -i 's/\r$//' xfce-minimal-setup.sh
+     ./xfce-minimal-setup.sh
    ```
 
 5. **Reboot your system** once the installation finishes to boot into XFCE:
