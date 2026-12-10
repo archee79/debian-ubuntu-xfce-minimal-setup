@@ -53,6 +53,7 @@ sudo apt install -y --no-install-recommends \
     xfce4-power-manager \
     xfce4-notifyd \
     xfce4-screenshooter \
+    xfce4-screensaver \
     lightdm \
     lightdm-gtk-greeter \
     lightdm-gtk-greeter-settings \
