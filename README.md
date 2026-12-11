@@ -25,7 +25,7 @@ A lightweight setup script to install and configure a minimal XFCE desktop envir
 
 2. **Clone this repository:**
    ```bash
-   git clone https://github.com/archee79/xfce-minimal-setup.git
+   git clone https://github.com/archee79/debian-ubuntu-xfce-minimal-setup.git
    cd xfce-minimal-setup
    ```
 
