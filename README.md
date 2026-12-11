@@ -34,10 +34,10 @@ A lightweight setup script to install and configure a minimal XFCE desktop envir
    chmod +x xfce-minimal-setup.sh
    ```
 
-4. **Run the script: (only you get any error)**
+4. **Run the script: (only if you get any error)**
    ```bash
-     sed -i 's/\r$//' xfce-minimal-setup.sh
-     ./xfce-minimal-setup.sh
+   sed -i 's/\r$//' xfce-minimal-setup.sh
+   ./xfce-minimal-setup.sh
    ```
 
 5. **Reboot your system** once the installation finishes to boot into XFCE:
