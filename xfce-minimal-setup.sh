@@ -148,6 +148,7 @@ if ask_yes_no "Install your personal CLI & GUI apps (mpv, 7zip, git, cups, flatp
 fi
 
     sudo systemctl enable cups avahi-daemon cups-browsed
+    sudo usermod -aG lpadmin $USER
 
 # --- 5. Web Browsers ---
 echo ""
