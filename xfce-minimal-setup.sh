@@ -107,9 +107,10 @@ fi
 # --- 4. Personal APT Apps ---
 echo ""
 echo "=== 4. Personal APT Apps ==="
-if ask_yes_no "Install your personal CLI & GUI apps (mpv, git, geany, gparted, etc.)?"; then
+if ask_yes_no "Install your personal CLI & GUI apps (mpv, 7zip, git, cups, flatpak, thunar-gvfs, gparted, etc.)?"; then
     sudo apt install -y \
-        7zip-rar \
+        7zip-rar \
+        unzip \
         bsdmainutils \
         conky-all \
         curl \
