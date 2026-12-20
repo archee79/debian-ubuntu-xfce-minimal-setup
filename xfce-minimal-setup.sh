@@ -241,28 +241,10 @@ if ask_yes_no "Install pfetch and pmrp-ng from GitHub?"; then
     cd ~
     rm -rf "$TMP_DIR"
 fi
-
-# --- 7. mpv Enhancements (uosc & thumbfast) ---
+
+# --- 7. NetworkManager Configuration ---
 echo ""
-echo "=== 7. mpv Enhancements (uosc & thumbfast) ==="
-if ask_yes_no "Install uosc UI and thumbfast thumbnailer for mpv?"; then
-    mkdir -p ~/.config/mpv/scripts ~/.config/mpv/script-opts
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/tomasklaen/uosc/HEAD/installers/unix.sh)"
-    curl -fsSL https://raw.githubusercontent.com/po5/thumbfast/master/thumbfast.lua -o ~/.config/mpv/scripts/thumbfast.lua
-    curl -fsSL https://raw.githubusercontent.com/po5/thumbfast/master/thumbfast.conf -o ~/.config/mpv/script-opts/thumbfast.conf
-
-    if ! grep -q "osd-bar=no" ~/.config/mpv/mpv.conf 2>/dev/null; then
-        cat >> ~/.config/mpv/mpv.conf << 'EOF'
-# uosc integration
-osd-bar=no
-border=no
-EOF
-    fi
-fi
-
-# --- 8. NetworkManager Configuration ---
-echo ""
-echo "=== 8. NetworkManager Configuration ==="
+echo "=== 7. NetworkManager Configuration ==="
 if ask_yes_no "Hand over networking to NetworkManager and disable Wi-Fi powersave?"; then
     if [ "$DISTRO" = "debian" ] && [ -f /etc/network/interfaces ]; then
         sudo cp /etc/network/interfaces /etc/network/interfaces.bak
@@ -300,9 +282,9 @@ EOF'
     sudo systemctl enable NetworkManager
 fi
 
-# --- 9. LightDM & NumLock Configuration ---
+# --- 8. LightDM & NumLock Configuration ---
 echo ""
-echo "=== 9. LightDM, NumLock & User Directories ==="
+echo "=== 8. LightDM, NumLock & User Directories ==="
 if ask_yes_no "Enable LightDM display manager, greeter NumLock, and XDG user dirs?"; then
     sudo mkdir -p /etc/lightdm/lightdm.conf.d
     sudo bash -c 'cat > /etc/lightdm/lightdm.conf.d/50-numlock.conf << EOF
@@ -317,9 +299,9 @@ EOF'
     sudo systemctl enable lightdm
 fi
 
-# --- 10. System Cleanup ---
+# --- 9. System Cleanup ---
 echo ""
-echo "=== 10. Cleanup ==="
+echo "=== 9. Cleanup ==="
 if ask_yes_no "Clean up unused packages and APT cache?"; then
     sudo apt autoremove -y && sudo apt autoclean && sudo apt clean
 fi
