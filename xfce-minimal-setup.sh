@@ -110,6 +110,8 @@ echo "=== 4. Personal APT Apps ==="
 if ask_yes_no "Install your personal CLI & GUI apps (mpv, 7zip, git, cups, flatpak, thunar-gvfs, gparted, etc.)?"; then
     sudo apt install -y --no-install-recommends \
         7zip-rar \
+        aria2 \
+        tealdeer \
         unzip \
         bsdmainutils \
         conky-all \
