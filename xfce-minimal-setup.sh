@@ -108,7 +108,7 @@ fi
 echo ""
 echo "=== 4. Personal APT Apps ==="
 if ask_yes_no "Install your personal CLI & GUI apps (mpv, 7zip, git, cups, flatpak, thunar-gvfs, gparted, etc.)?"; then
-    sudo apt install -y \
+    sudo apt install -y --no-install-recommends \
         7zip-rar \
         unzip \
         bsdmainutils \
@@ -135,7 +135,7 @@ if ask_yes_no "Install your personal CLI & GUI apps (mpv, 7zip, git, cups, flatp
         tumbler \
         unzip \
         ristretto \
-        xarchiver \
+        engrampa \
         cups \
         cups-client \
         cups-filters \
