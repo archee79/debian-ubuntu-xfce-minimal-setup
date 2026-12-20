@@ -81,6 +81,7 @@ if ask_yes_no "Install Minimal Xfce desktop, LightDM, PipeWire audio & essential
         xfce4 \
         xfce4-terminal \
         xfce4-whiskermenu-plugin \
+        xfce4-genmon-plugin \
         xfce4-pulseaudio-plugin \
         xfce4-weather-plugin \
         xfce4-power-manager-plugins \
@@ -98,7 +99,7 @@ if ask_yes_no "Install Minimal Xfce desktop, LightDM, PipeWire audio & essential
         xdg-user-dirs \
         xdg-utils \
         fonts-noto-core \
-        fonts-noto-color-emoji \
+        fonts-noto-color-emoji \
         menulibre \
         mugshot
 fi
@@ -108,17 +109,14 @@ echo ""
 echo "=== 4. Personal APT Apps ==="
 if ask_yes_no "Install your personal CLI & GUI apps (mpv, git, geany, gparted, etc.)?"; then
     sudo apt install -y \
-        7zip-rar \
-        bleachbit \
+        7zip-rar \
         bsdmainutils \
         conky-all \
-        curl \
-        extrepo \
+        curl \
         flatpak \
         fzf \
         galculator \
-        geany \
-        gh \
+        mousepad \
         git \
         gparted \
         gvfs \
@@ -135,7 +133,7 @@ if ask_yes_no "Install your personal CLI & GUI apps (mpv, git, geany, gparted, e
         thunar-archive-plugin \
         tumbler \
         unzip \
-        viewnior \
+        ristretto \
         xarchiver
 fi
 
@@ -143,33 +141,19 @@ fi
 echo ""
 echo "=== 5. Web Browsers ==="
 echo "Select which browser(s) you would like to install:"
-if [ "$DISTRO" = "debian" ]; then
-    echo "  1) LibreWolf only (via extrepo)"
-    echo "  2) Firefox ESR only (from Debian repo)"
-    echo "  3) Firefox Release only (.deb from official Mozilla repo)"
-    echo "  4) LibreWolf + Firefox ESR"
-    echo "  5) LibreWolf + Firefox Release (Mozilla repo)"
-    echo "  6) Skip browser installation"
-    read -r -p "Enter your choice [1-6] (default: 4): " BROWSER_CHOICE
-    BROWSER_CHOICE="${BROWSER_CHOICE:-4}"
-else
-    echo "  1) LibreWolf only (via extrepo)"
-    echo "  2) Firefox Release only (.deb from official Mozilla repo)"
-    echo "  3) Both LibreWolf and Firefox Release"
-    echo "  4) Skip browser installation"
-    read -r -p "Enter your choice [1-4] (default: 3): " BROWSER_CHOICE
-    BROWSER_CHOICE="${BROWSER_CHOICE:-3}"
+if [ "$DISTRO" = "debian" ]; then
+    echo "  1) Firefox ESR only (from Debian repo)"
+    echo "  2) Firefox Release only (.deb from official Mozilla repo)"
+    echo "  3) Skip browser installation"
+    read -r -p "Enter your choice [1-3] (default: 2): " BROWSER_CHOICE
+    BROWSER_CHOICE="${BROWSER_CHOICE:-2}"
+else
+    echo "  1) Firefox Release only (.deb from official Mozilla repo)"
+    echo "  2) Skip browser installation"
+    read -r -p "Enter your choice [1-2] (default: 1): " BROWSER_CHOICE
+    BROWSER_CHOICE="${BROWSER_CHOICE:-1}"
 fi
-
-install_librewolf() {
-    echo "-> Installing LibreWolf via extrepo..."
-    if ! command -v extrepo >/dev/null 2>&1; then
-        sudo apt update && sudo apt install -y extrepo
-    fi
-    sudo extrepo enable librewolf
-    sudo apt update && sudo apt install -y librewolf
-}
-
+
 install_firefox_esr() {
     echo "-> Installing Firefox ESR from Debian repository..."
     sudo apt update && sudo apt install -y firefox-esr
@@ -180,12 +164,7 @@ install_firefox_mozilla() {
     if ! command -v curl >/dev/null 2>&1; then
         sudo apt update && sudo apt install -y curl
     fi
-
-    # Remove Ubuntu Snap Firefox if present
-    if [ "$DISTRO" = "ubuntu" ] && command -v snap >/dev/null 2>&1 && snap list firefox >/dev/null 2>&1; then
-        sudo snap remove firefox
-    fi
-
+
     # Add Mozilla APT signing key and repository
     sudo install -d -m 0755 /etc/apt/keyrings
     curl -fsSL https://packages.mozilla.org/apt/repo-signing-key.gpg | \
@@ -213,21 +192,16 @@ EOF'
 }
 
 if [ "$DISTRO" = "debian" ]; then
-    case "$BROWSER_CHOICE" in
-        1) install_librewolf ;;
-        2) install_firefox_esr ;;
-        3) install_firefox_mozilla ;;
-        4) install_librewolf; install_firefox_esr ;;
-        5) install_librewolf; install_firefox_mozilla ;;
-        6) echo "Skipping browser installation." ;;
+    case "$BROWSER_CHOICE" in
+        1) install_firefox_esr ;;
+        2) install_firefox_mozilla ;;
+        3) echo "Skipping browser installation." ;;
         *) echo "Invalid choice. Skipping browser installation." ;;
     esac
 else
-    case "$BROWSER_CHOICE" in
-        1) install_librewolf ;;
-        2) install_firefox_mozilla ;;
-        3) install_librewolf; install_firefox_mozilla ;;
-        4) echo "Skipping browser installation." ;;
+    case "$BROWSER_CHOICE" in
+        1) install_firefox_mozilla ;;
+        2) echo "Skipping browser installation." ;;
         *) echo "Invalid choice. Skipping browser installation." ;;
     esac
 fi
@@ -322,6 +296,10 @@ if ask_yes_no "Enable LightDM display manager, greeter NumLock, and XDG user dir
     sudo bash -c 'cat > /etc/lightdm/lightdm.conf.d/50-numlock.conf << EOF
 [Seat:*]
 greeter-setup-script=/usr/bin/numlockx on
+EOF'
+    sudo bash -c 'cat > /etc/lightdm/lightdm.conf.d/01-show-users.conf << EOF
+[Seat:*]
+greeter-hide-users=false
 EOF'
     xdg-user-dirs-update
     sudo systemctl enable lightdm
