@@ -143,7 +143,8 @@ if ask_yes_no "Install your personal CLI & GUI apps (mpv, 7zip, git, cups, flatp
         avahi-daemon \
         cups-browsed \
         sane-airscan \
-        sane-utils
+        sane-utils \
+        ipp-usb
 fi
 
     sudo systemctl enable cups avahi-daemon cups-browsed
