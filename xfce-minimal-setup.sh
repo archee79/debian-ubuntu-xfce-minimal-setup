@@ -134,8 +134,19 @@ if ask_yes_no "Install your personal CLI & GUI apps (mpv, git, geany, gparted, e
         tumbler \
         unzip \
         ristretto \
-        xarchiver
+        xarchiver \
+        cups \
+        cups-client \
+        cups-filters \
+        printer-driver-cups-pdf \
+        system-config-printer \
+        avahi-daemon \
+        cups-browsed \
+        sane-airscan \
+        sane-utils
 fi
+
+    sudo systemctl enable cups avahi-daemon cups-browsed
 
 # --- 5. Web Browsers ---
 echo ""
