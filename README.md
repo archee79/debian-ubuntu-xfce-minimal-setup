@@ -8,7 +8,6 @@ A lightweight setup script to install and configure a minimal XFCE desktop envir
 - **Fast Setup:** Automates desktop environment, display manager, and core utility installation.
 - **Customizable:** Easy to modify before running to include your preferred packages.
 - **Caveat:** Installs Flatpak.
-- **CAUTION:** This script is purely non-interactive. Kindly review beforehand.
 
 ## Prerequisites
 
