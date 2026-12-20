@@ -117,8 +117,7 @@ if ask_yes_no "Install your personal CLI & GUI apps (mpv, 7zip, git, cups, flatp
         flatpak \
         fzf \
         galculator \
-        mousepad \
-        git \
+        mousepad \
         gparted \
         gvfs \
         gvfs-backends \
